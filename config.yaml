@@ -1,0 +1,60 @@
+# 测试知识库配置
+# ai_test_runner.py 读取此配置来执行测试
+
+project:
+  name: "aisouls-care-apps"
+  path: "C:/Users/Administrator/PycharmProjects/aisouls-care-apps"
+  test_dir: "tests/ui_automation/script"
+
+build:
+  auto_build: true           # runner 是否自动编译
+  node_version: "16.20.2"    # nvm 切换的 node 版本
+  command: "pnpm dev:weapp"  # 编译命令
+  ready_keyword: "监听文件修改中"  # 编译完成的标志
+  timeout: 600               # 编译超时（秒），实际约6分钟
+
+wechat_devtools:
+  cli: "D:/微信web开发者工具/cli.bat"
+  auto_port: 9420
+  auto_start: true  # runner 是否自动启动微信开发者工具
+
+minium:
+  platform: "ide"
+  app: "wx"
+  test_port: 9420
+  auto_authorize: true
+  remote_connect_timeout: 600
+  request_timeout: 300
+  wait_timeout: 60
+
+screenshots:
+  enabled: true
+  dir: "outputs/screenshots"
+  on_step: true       # 每个测试步骤截图
+  on_failure: true    # 失败时截图
+
+ai_analysis:
+  enabled: true
+  provider: "openai"                   # 使用 OpenAI 兼容接口（MiMo）
+  base_url: "https://token-plan-cn.xiaomimimo.com/v1"
+  api_key: "tp-cq1oichv7iz6nu5uzwqq7p03mdznx5mgvqedlnjhwjczonb8"
+  model: "mimo-v2.5"                   # 小米 MiMo v2.5（支持图像理解）
+  max_tokens: 4096                     # 推理模型需要更多 token（思考+输出）
+  timeout: 120                         # 请求超时（秒）
+  compare_with_testcases: true         # 是否和 TEST_CASES.md 对比
+  coverage_analysis:
+    enabled: true                      # 是否执行覆盖率分析
+    max_images: 11                     # 单次最多发送的截图数（控制 token 消耗）
+
+explorer:
+  max_pages: 10              # 单次探索最大页面数
+  max_depth: 2               # 最大导航深度
+  click_wait: 1              # 每次点击后等待秒数
+
+modules:
+  - name: "contact"
+    path: "contact"
+    description: "通讯录模块"
+    pages:
+      - "/packageAiContact/pages/callList/index"
+      - "/packageAiContact/pages/contact/index"
